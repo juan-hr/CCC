@@ -1,0 +1,206 @@
+
+<h2 class="sr-only">Plan de estudio CCAR-F — 8 semanas, lunes a viernes, 1 hora por día</h2>
+
+<style>
+  .day-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; margin-bottom: 4px; transition: background 0.15s; }
+  .day-row:hover { background: var(--surface-1); }
+  .day-row.is-today { background: #fff5f5; border: 1px solid #ca2d35; }
+  .day-row.is-done { opacity: 0.65; }
+  .day-row.is-past { opacity: 0.55; }
+  .pill { font-size: 10px; font-weight: 500; padding: 1px 7px; border-radius: 4px; display: inline-block; white-space: nowrap; }
+  .milestone { font-size: 10px; font-weight: 500; padding: 1px 7px; border-radius: 4px; background: var(--bg-success); color: var(--text-success); display: inline-block; margin-top: 3px; }
+  input[type=checkbox] { accent-color: #ca2d35; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; margin-top: 2px; }
+</style>
+
+<div style="padding: 1rem 0;">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+    <div>
+      <div style="font-size: 16px; font-weight: 500; color: var(--text-primary);">Plan de estudio CCAR-F</div>
+      <div style="font-size: 12px; color: var(--text-secondary);">8 semanas · lun–vie · 1 hora al día</div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 22px; font-weight: 500; color: #ca2d35;" id="pct-num">0%</div>
+      <div style="font-size: 11px; color: var(--text-secondary);" id="pct-sub">0 de 40 días</div>
+    </div>
+  </div>
+
+  <div style="height: 7px; background: var(--surface-1); border-radius: 4px; border: 0.5px solid var(--border); overflow: hidden; margin-bottom: 1.25rem;">
+    <div id="prog-bar" style="height: 100%; background: #ca2d35; border-radius: 4px; width: 0%; transition: width 0.4s ease;"></div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+    <button onclick="go(-1)" id="btn-prev" aria-label="Semana anterior" style="padding: 4px 10px; font-size: 16px; line-height: 1;">‹</button>
+    <div style="flex: 1; text-align: center;">
+      <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);" id="wk-label"></div>
+      <div style="font-size: 11px; color: var(--text-secondary);" id="wk-range"></div>
+    </div>
+    <button onclick="go(1)" id="btn-next" aria-label="Semana siguiente" style="padding: 4px 10px; font-size: 16px; line-height: 1;">›</button>
+  </div>
+
+  <div id="wk-theme" style="font-size: 11px; color: var(--text-secondary); margin-bottom: 10px; padding: 5px 10px; background: var(--surface-1); border-radius: 6px; border: 0.5px solid var(--border);"></div>
+
+  <div id="days-list"></div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; padding-top: 1rem; border-top: 0.5px solid var(--border); font-size: 11px; color: var(--text-secondary);">
+    <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-accent);display:inline-block"></span>Partner Academy</span>
+    <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-success);display:inline-block"></span>DataCamp</span>
+    <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-warning);display:inline-block"></span>Práctica</span>
+    <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-pro);display:inline-block"></span>Proyecto</span>
+    <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-danger);display:inline-block"></span>Examen</span>
+  </div>
+</div>
+
+<script>
+const PLAN = [
+  { week:1, label:"Semana 1", range:"17–21 Ago 2026", theme:"Partner Academy — Intro to Agent Skills & Claude API",
+    days:[
+      { id:"w1d1", date:"2026-08-17", day:"Lun 17 Ago", course:"Intro to Agent Skills", task:"Conceptos de agentes y overview de Skills", type:"academy" },
+      { id:"w1d2", date:"2026-08-18", day:"Mar 18 Ago", course:"Intro to Agent Skills", task:"Configurar y compartir Skills en Claude Code", type:"academy", milestone:"Curso 1 completo ✓" },
+      { id:"w1d3", date:"2026-08-19", day:"Mié 19 Ago", course:"Building with Claude API", task:"Fundamentos del API y autenticación", type:"academy" },
+      { id:"w1d4", date:"2026-08-20", day:"Jue 20 Ago", course:"Building with Claude API", task:"Messages API y selección de modelos", type:"academy" },
+      { id:"w1d5", date:"2026-08-21", day:"Vie 21 Ago", course:"Building with Claude API", task:"Tool use y streaming", type:"academy" },
+    ]},
+  { week:2, label:"Semana 2", range:"24–28 Ago 2026", theme:"Partner Academy — Claude API completo & Intro a MCP",
+    days:[
+      { id:"w2d1", date:"2026-08-24", day:"Lun 24 Ago", course:"Building with Claude API", task:"Patrones avanzados del API", type:"academy", milestone:"Curso 2 completo ✓" },
+      { id:"w2d2", date:"2026-08-25", day:"Mar 25 Ago", course:"Intro to MCP", task:"Conceptos de MCP y servidores", type:"academy" },
+      { id:"w2d3", date:"2026-08-26", day:"Mié 26 Ago", course:"Intro to MCP", task:"Clientes, herramientas y recursos", type:"academy" },
+      { id:"w2d4", date:"2026-08-27", day:"Jue 27 Ago", course:"Intro to MCP", task:"Prompts e integración completa", type:"academy", milestone:"Curso 3 completo ✓" },
+      { id:"w2d5", date:"2026-08-28", day:"Vie 28 Ago", course:"Claude Code in Action", task:"Setup, CLAUDE.md y configuración inicial", type:"academy" },
+    ]},
+  { week:3, label:"Semana 3", range:"1–5 Sep 2026", theme:"Partner Academy — Claude Code & AI Fluency",
+    days:[
+      { id:"w3d1", date:"2026-09-01", day:"Lun 1 Sep", course:"Claude Code in Action", task:"Hooks y workflows de desarrollo", type:"academy" },
+      { id:"w3d2", date:"2026-09-02", day:"Mar 2 Sep", course:"Claude Code in Action", task:"Flujo real de desarrollo con Claude Code", type:"academy", milestone:"Curso 4 completo ✓" },
+      { id:"w3d3", date:"2026-09-03", day:"Mié 3 Sep", course:"AI Fluency: Framework & Foundations", task:"Colaborar con IA efectivamente y con seguridad", type:"academy" },
+      { id:"w3d4", date:"2026-09-04", day:"Jue 4 Sep", course:"AI Fluency: Framework & Foundations", task:"Eficiencia con sistemas de IA en producción", type:"academy", milestone:"Curso 5 completo ✓" },
+      { id:"w3d5", date:"2026-09-05", day:"Vie 5 Sep", course:"Claude 101", task:"Core features y uso cotidiano — el baseline del examen", type:"academy" },
+    ]},
+  { week:4, label:"Semana 4", range:"8–12 Sep 2026", theme:"Partner Academy — Claude 101 & Subagentes ← el más importante",
+    days:[
+      { id:"w4d1", date:"2026-09-08", day:"Lun 8 Sep", course:"Claude 101", task:"Características avanzadas y casos de uso", type:"academy", milestone:"Curso 6 completo ✓" },
+      { id:"w4d2", date:"2026-09-09", day:"Mar 9 Sep", course:"Intro to Subagents", task:"Delegación y ventanas de contexto aisladas", type:"academy" },
+      { id:"w4d3", date:"2026-09-10", day:"Mié 10 Sep", course:"Intro to Subagents", task:"Orquestación multi-agente — Dominio 1 (27% del examen)", type:"academy" },
+      { id:"w4d4", date:"2026-09-11", day:"Jue 11 Sep", course:"Intro to Subagents", task:"Patrones avanzados de orquestación", type:"academy", milestone:"Curso 7 ✓ — Partner Academy completa!" },
+      { id:"w4d5", date:"2026-09-12", day:"Vie 12 Sep", course:"DataCamp C1", task:"AI Applied II Tech Roles — Módulo C1: Practical AI", type:"datacamp" },
+    ]},
+  { week:5, label:"Semana 5", range:"15–19 Sep 2026", theme:"DataCamp Q3 — Módulos C2 a C6",
+    days:[
+      { id:"w5d1", date:"2026-09-15", day:"Lun 15 Sep", course:"DataCamp C2", task:"Skills y AI Agents for Beginners", type:"datacamp" },
+      { id:"w5d2", date:"2026-09-16", day:"Mar 16 Sep", course:"DataCamp C3", task:"Harness Engineering", type:"datacamp" },
+      { id:"w5d3", date:"2026-09-17", day:"Mié 17 Sep", course:"DataCamp C4", task:"MCP Consuming", type:"datacamp" },
+      { id:"w5d4", date:"2026-09-18", day:"Jue 18 Sep", course:"DataCamp C5", task:"MCP Building", type:"datacamp" },
+      { id:"w5d5", date:"2026-09-19", day:"Vie 19 Sep", course:"DataCamp C6", task:"Spec Driven Development", type:"datacamp", milestone:"DataCamp Q3 completo ✓" },
+    ]},
+  { week:6, label:"Semana 6", range:"22–26 Sep 2026", theme:"CertSafari — Práctica por dominio (10 preguntas/día)",
+    days:[
+      { id:"w6d1", date:"2026-09-22", day:"Lun 22 Sep", course:"CertSafari", task:"Dominio 1: Agentic Architecture (27%) — 10 preguntas + revisión con Claude", type:"practice" },
+      { id:"w6d2", date:"2026-09-23", day:"Mar 23 Sep", course:"CertSafari", task:"Dominio 2: Tool Design & MCP (18%) — 10 preguntas", type:"practice" },
+      { id:"w6d3", date:"2026-09-24", day:"Mié 24 Sep", course:"CertSafari", task:"Dominio 3: Claude Code (20%) — 10 preguntas", type:"practice" },
+      { id:"w6d4", date:"2026-09-25", day:"Jue 25 Sep", course:"CertSafari", task:"Dominio 4: Prompt Engineering (20%) — 10 preguntas", type:"practice" },
+      { id:"w6d5", date:"2026-09-26", day:"Vie 26 Sep", course:"CertSafari", task:"Dominio 5: Context Management (15%) — 10 preguntas", type:"practice" },
+    ]},
+  { week:7, label:"Semana 7", range:"29 Sep – 3 Oct 2026", theme:"Proyecto real + simulacro completo",
+    days:[
+      { id:"w7d1", date:"2026-09-29", day:"Lun 29 Sep", course:"Proyecto", task:"Setup Claude Code: crear CLAUDE.md y configurar tu proyecto personal", type:"build" },
+      { id:"w7d2", date:"2026-09-30", day:"Mar 30 Sep", course:"Proyecto", task:"Construir un servidor MCP propio desde cero", type:"build" },
+      { id:"w7d3", date:"2026-10-01", day:"Mié 1 Oct", course:"Proyecto", task:"Agregar un workflow de subagentes al proyecto", type:"build" },
+      { id:"w7d4", date:"2026-10-02", day:"Jue 2 Oct", course:"Repaso dirigido", task:"Identificar dominios débiles y reforzarlos con CertSafari", type:"practice" },
+      { id:"w7d5", date:"2026-10-03", day:"Vie 3 Oct", course:"Simulacro completo", task:"Examen de 60 preguntas con Claude como evaluador — ¿estás listo?", type:"practice", milestone:"¿Superas 720/1000?" },
+    ]},
+  { week:8, label:"Semana 8", range:"6–10 Oct 2026", theme:"Preparación final y examen",
+    days:[
+      { id:"w8d1", date:"2026-10-06", day:"Lun 6 Oct", course:"Repaso final", task:"Revisar respuestas incorrectas del simulacro dominio por dominio", type:"practice" },
+      { id:"w8d2", date:"2026-10-07", day:"Mar 7 Oct", course:"Repaso final", task:"Dominar los 6 escenarios del examen — el examen elige 4 al azar", type:"practice" },
+      { id:"w8d3", date:"2026-10-08", day:"Mié 8 Oct", course:"⚠️ Acción requerida", task:"Avisar a Memo y Tenyotl → confirmar presupuesto → pagar el examen ($125)", type:"exam" },
+      { id:"w8d4", date:"2026-10-09", day:"Jue 9 Oct", course:"Preparar entorno", task:"Correr system check de Pearson VUE · cuarto privado · sin monitores extra", type:"exam" },
+      { id:"w8d5", date:"2026-10-10", day:"Vie 10 Oct", course:"🎯 DÍA DEL EXAMEN", task:"CCAR-F — ID oficial + nombre exacto al registro + 720/1000 para pasar", type:"exam", milestone:"¡Certificación CCAR-F!" },
+    ]},
+];
+
+const TYPES = {
+  academy:  { bg:"var(--bg-accent)",   text:"var(--text-accent)",   label:"Partner Academy" },
+  datacamp: { bg:"var(--bg-success)",  text:"var(--text-success)",  label:"DataCamp" },
+  practice: { bg:"var(--bg-warning)",  text:"var(--text-warning)",  label:"Práctica" },
+  build:    { bg:"var(--bg-pro)",      text:"var(--text-pro)",      label:"Proyecto" },
+  exam:     { bg:"var(--bg-danger)",   text:"var(--text-danger)",   label:"Examen" },
+};
+
+const TODAY = "2026-08-17";
+const TOTAL = 40;
+let week = 0;
+let done = new Set();
+
+async function load() {
+  try {
+    const r = await window.storage.get('ccar-f-done');
+    if (r && r.value) done = new Set(JSON.parse(r.value));
+  } catch(e) {}
+  week = PLAN.findIndex(w => w.days.some(d => d.date >= TODAY));
+  if (week < 0) week = 0;
+  render();
+}
+
+async function save() {
+  try { await window.storage.set('ccar-f-done', JSON.stringify([...done])); } catch(e) {}
+}
+
+function toggle(id) {
+  done.has(id) ? done.delete(id) : done.add(id);
+  save();
+  render();
+}
+
+function go(dir) {
+  week = Math.max(0, Math.min(PLAN.length - 1, week + dir));
+  render();
+}
+
+function render() {
+  const wk = PLAN[week];
+  document.getElementById('wk-label').textContent = wk.label;
+  document.getElementById('wk-range').textContent = wk.range;
+  document.getElementById('wk-theme').textContent = wk.theme;
+  document.getElementById('btn-prev').disabled = week === 0;
+  document.getElementById('btn-next').disabled = week === PLAN.length - 1;
+
+  const count = done.size;
+  const pct = TOTAL > 0 ? Math.round((count / TOTAL) * 100) : 0;
+  document.getElementById('pct-num').textContent = pct + '%';
+  document.getElementById('pct-sub').textContent = count + ' de ' + TOTAL + ' días completados';
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  const list = document.getElementById('days-list');
+  list.innerHTML = '';
+
+  wk.days.forEach(day => {
+    const isToday = day.date === TODAY;
+    const isPast = day.date < TODAY;
+    const isDone = done.has(day.id);
+    const t = TYPES[day.type] || TYPES.academy;
+
+    const row = document.createElement('div');
+    row.className = 'day-row' + (isToday ? ' is-today' : '') + (isDone ? ' is-done' : '') + (!isToday && isPast && !isDone ? ' is-past' : '');
+
+    row.innerHTML =
+      '<div style="width:78px;flex-shrink:0;padding-top:1px">' +
+        (isToday ? '<div style="font-size:9px;font-weight:500;color:#ca2d35;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px">Hoy</div>' : '') +
+        '<div style="font-size:11px;font-weight:500;color:var(--text-secondary)">' + day.day + '</div>' +
+      '</div>' +
+      '<div style="flex:1;min-width:0">' +
+        '<span class="pill" style="background:' + t.bg + ';color:' + t.text + '">' + t.label + '</span>' +
+        '<div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-top:3px;line-height:1.3">' + day.course + '</div>' +
+        '<div style="font-size:11px;color:var(--text-secondary);margin-top:2px;line-height:1.4">' + day.task + '</div>' +
+        (day.milestone ? '<span class="milestone">' + day.milestone + '</span>' : '') +
+      '</div>' +
+      '<div style="flex-shrink:0;padding-top:2px">' +
+        '<input type="checkbox" aria-label="Marcar ' + day.day + ' como completado" ' + (isDone ? 'checked' : '') + ' onchange="toggle(\'' + day.id + '\')">' +
+      '</div>';
+
+    list.appendChild(row);
+  });
+}
+
+load();
+</script>
